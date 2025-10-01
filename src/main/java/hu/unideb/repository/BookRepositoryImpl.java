@@ -3,10 +3,8 @@ package hu.unideb.repository;
 import hu.unideb.model.Book;
 import lombok.NonNull;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class BookRepositoryImpl implements BookRepository {
 
@@ -18,7 +16,12 @@ public class BookRepositoryImpl implements BookRepository {
 
     @Override
     public List<Book> findAll() {
-        return List.of();
+        return books.values()
+                .stream()
+                .sorted(
+                        Comparator.comparing(Book::getIsbn)
+                )
+                .collect(Collectors.toList());
     }
 
     @Override
