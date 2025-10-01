@@ -25,8 +25,8 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public Optional<Book> findByIsbn(@NonNull String isbn) {
-        return Optional.empty();
+    public Optional<Book> findByIsbn(@NonNull final String isbn) {
+        return Optional.ofNullable(books.get(isbn));
     }
 
     @Override
