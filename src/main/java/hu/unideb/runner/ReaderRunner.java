@@ -27,13 +27,16 @@ public class ReaderRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         for (int i = 0; i < 100; i++) {
-            final var name = FAKER.name();
+            final var fullName = FAKER.name();
+            final var firstName = fullName.firstName();
+            final var lastName = fullName.lastName();
+
             final var reader = repository.createOne(
                     Reader.builder()
                             .libraryCardNumber(getLibraryCardNumber())
-                            .name(name.firstName() + " " + name.lastName())
-                            .email(name.firstName().toLowerCase()
-                                    + "." + name.lastName().toLowerCase()
+                            .name(firstName + " " + lastName)
+                            .email(firstName.toLowerCase()
+                                    + "." + lastName.toLowerCase()
                                     + "@example.com")
                             .build()
             );
