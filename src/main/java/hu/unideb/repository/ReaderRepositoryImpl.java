@@ -2,12 +2,14 @@ package hu.unideb.repository;
 
 import hu.unideb.model.Reader;
 import lombok.NonNull;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.time.OffsetDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Repository
 public class ReaderRepositoryImpl implements ReaderRepository {
 
