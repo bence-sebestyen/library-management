@@ -1,0 +1,44 @@
+package hu.unideb.runner;
+
+import com.github.javafaker.Faker;
+import hu.unideb.model.Reader;
+import hu.unideb.repository.ReaderRepository;
+import lombok.AllArgsConstructor;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Component
+@AllArgsConstructor
+public class ReaderRunner implements CommandLineRunner {
+
+    private static final Faker FAKER = new Faker();
+    private static final Logger LOGGER = LoggerFactory.getLogger(ReaderRunner.class);
+    private final ReaderRepository repository;
+
+    public static String getLibraryCardNumber() {
+        return "LIB"
+                + FAKER.number().digits(4)
+                + "-"
+                + FAKER.number().digits(3);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        for (int i = 0; i < 100; i++) {
+            final var name = FAKER.name();
+            final var reader = repository.createOne(
+                    Reader.builder()
+                            .libraryCardNumber(getLibraryCardNumber())
+                            .name(name.firstName() + " " + name.lastName())
+                            .email(name.firstName().toLowerCase()
+                                    + "." + name.lastName().toLowerCase()
+                                    + "@example.com")
+                            .build()
+            );
+            LOGGER.info("Reader inserted: {}", reader);
+        }
+        LOGGER.info("All readers inserted, count: {}", repository.findAll().size());
+    }
+}
