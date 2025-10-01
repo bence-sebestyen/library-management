@@ -45,7 +45,11 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public void deleteByIsbn(@NonNull String isbn) {
-
+    public void deleteByIsbn(@NonNull final String isbn) {
+        if (books.containsKey(isbn)) {
+            books.remove(isbn);
+        } else  {
+            throw new NoSuchElementException("Book with ISBN " + isbn + " does not exist");
+        }
     }
 }
