@@ -27,8 +27,9 @@ public class ReaderRepositoryImpl implements ReaderRepository {
     }
 
     @Override
-    public Optional<Reader> findByLibraryCardNumber(String libraryCardNumber) {
-        return Optional.empty();
+    public Optional<Reader> findByLibraryCardNumber(
+            @NonNull final String libraryCardNumber) {
+        return Optional.ofNullable(readers.get(libraryCardNumber));
     }
 
     @Override
