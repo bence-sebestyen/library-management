@@ -2,10 +2,12 @@ package hu.unideb.repository;
 
 import hu.unideb.model.Reader;
 import lombok.NonNull;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Repository
 public class ReaderRepositoryImpl implements ReaderRepository {
 
     private final Map<String, Reader> readers;

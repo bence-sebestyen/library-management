@@ -2,10 +2,12 @@ package hu.unideb.repository;
 
 import hu.unideb.model.Book;
 import lombok.NonNull;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Repository
 public class BookRepositoryImpl implements BookRepository {
 
     private final Map<String, Book> books;
