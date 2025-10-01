@@ -43,7 +43,12 @@ public class ReaderRepositoryImpl implements ReaderRepository {
 
     @Override
     public Reader updateOne(@NonNull Reader reader) {
-        return null;
+        if (!readers.containsKey(reader.getLibraryCardNumber())) {
+            throw new NoSuchElementException("Reader with Library Card Number " + reader.getLibraryCardNumber() + " does not exist");
+        }
+        reader.setUpdated(OffsetDateTime.now());
+        readers.put(reader.getLibraryCardNumber(), reader);
+        return reader;
     }
 
     @Override
