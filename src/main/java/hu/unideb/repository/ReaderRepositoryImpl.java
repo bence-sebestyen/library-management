@@ -53,6 +53,9 @@ public class ReaderRepositoryImpl implements ReaderRepository {
 
     @Override
     public void deleteByLibraryCardNumber(@NonNull String libraryCardNumber) {
-
+        if (!readers.containsKey(libraryCardNumber)) {
+            throw new NoSuchElementException("Reader with Library Card Number " + libraryCardNumber + " does not exist");
+        }
+        readers.remove(libraryCardNumber);
     }
 }
