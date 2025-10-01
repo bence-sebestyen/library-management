@@ -30,13 +30,18 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public Book createOne(@NonNull Book book) {
-        return null;
+    public Book createOne(@NonNull final Book book) {
+        books.put(book.getIsbn(), book);
+        return book;
     }
 
     @Override
-    public Book updateOne(@NonNull Book book) {
-        return null;
+    public Book updateOne(@NonNull final Book book) {
+        if (!books.containsKey(book.getIsbn())) {
+            throw new NoSuchElementException("Book with ISBN " + book.getIsbn() + " does not exist");
+        }
+        books.put(book.getIsbn(), book);
+        return book;
     }
 
     @Override
