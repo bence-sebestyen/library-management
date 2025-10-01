@@ -3,10 +3,18 @@ package hu.unideb.repository;
 import hu.unideb.model.Book;
 import lombok.NonNull;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class BookRepositoryImpl implements BookRepository {
+
+    private final Map<String, Book> books;
+
+    public BookRepositoryImpl() {
+        this.books = new HashMap<>();
+    }
 
     @Override
     public List<Book> findAll() {
