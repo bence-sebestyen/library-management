@@ -4,6 +4,7 @@ import hu.unideb.model.Reader;
 import lombok.NonNull;
 import org.springframework.stereotype.Repository;
 
+import java.time.OffsetDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -33,8 +34,11 @@ public class ReaderRepositoryImpl implements ReaderRepository {
     }
 
     @Override
-    public Reader createOne(@NonNull Reader reader) {
-        return null;
+    public Reader createOne(@NonNull final Reader reader) {
+        reader.setCreated(OffsetDateTime.now());
+        reader.setUpdated(OffsetDateTime.now());
+        readers.put(reader.getLibraryCardNumber(), reader);
+        return reader;
     }
 
     @Override

@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface ReaderRepository {
     List<Reader> findAll();
 
-    Optional<Reader> findByLibraryCardNumber(String libraryCardNumber);
+    Optional<Reader> findByLibraryCardNumber(@NonNull String libraryCardNumber);
 
     Reader createOne(@NonNull Reader reader);
 
