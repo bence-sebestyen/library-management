@@ -1,0 +1,41 @@
+package hu.unideb.web;
+
+import hu.unideb.model.Book;
+import hu.unideb.repository.BookRepository;
+import lombok.AllArgsConstructor;
+import lombok.NonNull;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@AllArgsConstructor
+public class BookControllerImpl implements BookController {
+
+    private final BookRepository repository;
+
+    @Override
+    public List<Book> getAllBooks() {
+        return repository.findAll();
+    }
+
+    @Override
+    public Book getOneBook(@NonNull String isbn) {
+        return null;
+    }
+
+    @Override
+    public Book createBook(@NonNull Book book) {
+        return null;
+    }
+
+    @Override
+    public Book updateBook(@NonNull Book book) {
+        return null;
+    }
+
+    @Override
+    public void deleteBook(@NonNull String isbn) {
+
+    }
+}
