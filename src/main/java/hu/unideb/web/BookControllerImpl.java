@@ -21,7 +21,7 @@ public class BookControllerImpl implements BookController {
 
     @Override
     public Book getOneBook(@NonNull String isbn) {
-        return null;
+        return repository.findByIsbn(isbn).orElseThrow(IllegalArgumentException::new);
     }
 
     @Override
