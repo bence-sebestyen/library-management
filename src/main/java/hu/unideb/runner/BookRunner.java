@@ -36,6 +36,6 @@ public class BookRunner implements CommandLineRunner {
             );
             LOGGER.info("Book inserted: {}", book);
         }
-        LOGGER.info("All readers inserted, count: {}", repository.findAll().size());
+        LOGGER.info("All books inserted, count: {}", repository.findAll().size());
     }
 }
