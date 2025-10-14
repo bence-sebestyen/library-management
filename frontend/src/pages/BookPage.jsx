@@ -26,7 +26,6 @@ function BookPage() {
     <>
       <h1>Books</h1>
       <BookList books={books} />
-      );
     </>
   );
 }

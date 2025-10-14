@@ -22,7 +22,6 @@ function ReaderPage() {
     <>
       <h1>Readers</h1>
       <ReaderList readers={readers} />
-      );
     </>
   );
 }
