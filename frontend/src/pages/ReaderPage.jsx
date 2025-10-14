@@ -1,17 +1,17 @@
-import ReaderList from "./ReaderList";
+import ReaderList from "../components/ReaderList";
 
 const readers = [
   {
     cardNumber: "123456",
     name: "John Doe",
-    email: "johndoe.@example.com",
+    email: "john.doe@example.com",
     created: "2023-01-01",
     updated: "2023-01-10",
   },
   {
     cardNumber: "654321",
     name: "Jane Smith",
-    email: "janesmith.example.com",
+    email: "jane.smith@example.com",
     created: "2023-02-01",
     updated: "2023-02-10",
   },
