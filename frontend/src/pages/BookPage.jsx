@@ -1,27 +1,22 @@
+import React, { useState, useEffect } from "react";
 import BookList from "../components/BookList";
-
-const books = [
-  {
-    isbn: "978-3-16-148410-0",
-    title: "Book One",
-    author: "Author A",
-    genre: "Fiction",
-  },
-  {
-    isbn: "978-1-23-456789-7",
-    title: "Book Two",
-    author: "Author B",
-    genre: "Non-Fiction",
-  },
-  {
-    isbn: "978-0-12-345678-9",
-    title: "Book Three",
-    author: "Author C",
-    genre: "Science",
-  },
-];
+import bookApi from "../api/bookApi";
 
 function BookPage() {
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    async function fetchBooks() {
+      try {
+        const data = await bookApi.getAll();
+        setBooks(data);
+      } catch (error) {
+        console.error("Failed to fetch books:", error);
+      }
+    }
+    fetchBooks();
+  }, []);
+
   return (
     <>
       <h1>Books</h1>
