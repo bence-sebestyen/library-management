@@ -1,23 +1,22 @@
+import React, { useState, useEffect } from "react";
 import ReaderList from "../components/ReaderList";
-
-const readers = [
-  {
-    cardNumber: "123456",
-    name: "John Doe",
-    email: "john.doe@example.com",
-    created: "2023-01-01",
-    updated: "2023-01-10",
-  },
-  {
-    cardNumber: "654321",
-    name: "Jane Smith",
-    email: "jane.smith@example.com",
-    created: "2023-02-01",
-    updated: "2023-02-10",
-  },
-];
+import readerApi from "../api/readerApi";
 
 function ReaderPage() {
+  const [readers, setReaders] = useState([]);
+
+  useEffect(() => {
+    async function fetchReaders() {
+      try {
+        const data = await readerApi.getAll();
+        setReaders(data);
+      } catch (error) {
+        console.error("Failed to fetch readers:", error);
+      }
+    }
+    fetchReaders();
+  }, []);
+
   return (
     <>
       <h1>Readers</h1>
