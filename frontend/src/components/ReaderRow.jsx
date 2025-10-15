@@ -1,7 +1,7 @@
 function ReaderRow({ reader }) {
   return (
     <tr>
-      <td>{reader.cardNumber}</td>
+      <td>{reader.libraryCardNumber}</td>
       <td>{reader.name}</td>
       <td>{reader.email}</td>
       <td>{reader.created}</td>

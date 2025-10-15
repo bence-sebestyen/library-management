@@ -14,7 +14,7 @@ function ReaderList({ readers }) {
       </thead>
       <tbody>
         {readers.map((reader) => (
-          <ReaderRow key={reader.cardNumber} reader={reader} />
+          <ReaderRow key={reader.libraryCardNumber} reader={reader} />
         ))}
       </tbody>
     </table>
