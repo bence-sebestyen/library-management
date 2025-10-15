@@ -7,20 +7,21 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5137")
 public interface ReaderController {
 
-    @GetMapping("/api/reader")
+    @GetMapping("/api/readers")
     List<Reader> getAllReaders();
 
-    @GetMapping("/api/reader/{cardNumber}")
+    @GetMapping("/api/readers/{cardNumber}")
     Reader getOneReader(@NonNull @PathVariable String cardNumber);
 
-    @PostMapping("/api/reader")
+    @PostMapping("/api/readers")
     Reader createReader(@NonNull @RequestBody Reader reader);
 
-    @PutMapping("/api/reader")
+    @PutMapping("/api/readers")
     Reader updateReader(@NonNull @RequestBody Reader reader);
 
-    @DeleteMapping("/api/reader/{cardNumber}")
+    @DeleteMapping("/api/readers/{cardNumber}")
     void deleteReader(@NonNull @PathVariable String cardNumber);
 }
