@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import BookList from "../components/BookList";
 import bookApi from "../api/bookApi";
+import BookForm from "../components/BookForm";
 
 function BookPage() {
   const [books, setBooks] = useState([]);
@@ -20,6 +21,7 @@ function BookPage() {
   return (
     <>
       <h1>Books</h1>
+      <BookForm onBookAdded={(newBook) => setBooks([...books, newBook])} />
       <BookList books={books} />
     </>
   );
