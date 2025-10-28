@@ -1,0 +1,71 @@
+import { useState } from "react";
+import bookApi from "../api/bookApi";
+
+function BookForm({ onBookAdded }) {
+  const [form, setForm] = useState({
+    isbn: "",
+    title: "",
+    author: "",
+    genre: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const newBook = await bookApi.create(form);
+      onBookAdded(newBook);
+      setForm({ isbn: "", title: "", author: "", genre: "" });
+    } catch (error) {
+      console.error("Create book failed:", error);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        class="form-control"
+        name="isbn"
+        value={form.isbn}
+        onChange={handleChange}
+        placeholder="ISBN"
+        required
+      />
+      <input
+        class="form-control"
+        name="title"
+        value={form.title}
+        onChange={handleChange}
+        placeholder="Title"
+        required
+      />
+      <input
+        class="form-control"
+        name="author"
+        value={form.author}
+        onChange={handleChange}
+        placeholder="Author"
+        required
+      />
+      <input
+        class="form-control"
+        name="genre"
+        value={form.genre}
+        onChange={handleChange}
+        placeholder="Genre"
+        required
+      />
+      <button class="btn btn-primary" type="submit">
+        Add Book
+      </button>
+    </form>
+  );
+}
+
+export default BookForm;
