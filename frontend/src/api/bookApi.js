@@ -22,6 +22,21 @@ export const bookApi = {
       throw error;
     }
   },
+
+  create: async (book) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(book),
+      });
+      if (!res.ok) throw new Error("Create book failed");
+      return await res.json();
+    } catch (error) {
+      console.error("Book API create error:", error);
+      throw error;
+    }
+  },
 };
 
 export default bookApi;
