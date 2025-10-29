@@ -1,16 +1,21 @@
 package hu.unideb.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import lombok.*;
 
 import java.time.OffsetDateTime;
 
 @Data
 @AllArgsConstructor
+@NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Builder
+@Entity(name = "READERS")
 public class Reader {
     @EqualsAndHashCode.Include
+    @Id
     private String libraryCardNumber;
 
     private String name;
