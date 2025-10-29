@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.OffsetDateTime;
+
 @Component
 @AllArgsConstructor
 public class ReaderRunner implements CommandLineRunner {
@@ -26,22 +28,30 @@ public class ReaderRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        for (int i = 0; i < 100; i++) {
-            final var fullName = FAKER.name();
-            final var firstName = fullName.firstName();
-            final var lastName = fullName.lastName();
 
-            final var reader = repository.createOne(
-                    Reader.builder()
-                            .libraryCardNumber(getLibraryCardNumber())
-                            .name(firstName + " " + lastName)
-                            .email(firstName.toLowerCase()
-                                    + "." + lastName.toLowerCase()
-                                    + "@example.com")
-                            .build()
-            );
-            LOGGER.info("Reader inserted: {}", reader);
+        if (repository.count() > 0) {
+            LOGGER.info("Readers already exist. Skipping run.");
+            return;
         }
-        LOGGER.info("All readers inserted, count: {}", repository.findAll().size());
+
+        for (int i = 0; i < 100; i++) {
+                final var fullName = FAKER.name();
+                final var firstName = fullName.firstName();
+                final var lastName = fullName.lastName();
+
+                final var reader = repository.save(
+                        Reader.builder()
+                                .libraryCardNumber(getLibraryCardNumber())
+                                .name(firstName + " " + lastName)
+                                .email(firstName.toLowerCase()
+                                        + "." + lastName.toLowerCase()
+                                        + "@example.com")
+                                .created(OffsetDateTime.now())
+                                .updated(OffsetDateTime.now())
+                                .build()
+                );
+                LOGGER.info("Reader inserted: {}", reader);
+            }
+            LOGGER.info("All readers inserted, count: {}", repository.count());
+        }
     }
-}

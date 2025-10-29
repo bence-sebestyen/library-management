@@ -18,7 +18,7 @@ public class BookRunner implements CommandLineRunner {
     private final BookRepository repository;
 
     public static String getIsbn() {
-        return  FAKER.number().numberBetween(978, 979) + "-" +
+        return  FAKER.number().numberBetween(978, 980) + "-" +
                 FAKER.number().digits(1) + "-" +
                 FAKER.number().digits(4) + "-" +
                 FAKER.number().digits(3) + "-" +
@@ -27,8 +27,14 @@ public class BookRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+
+        if (repository.count() > 0) {
+            LOGGER.info("Books already exist. Skipping run.");
+            return;
+        }
+
         for (int i = 0; i < 100; i++) {
-            final var book = repository.createOne(
+            final var book = repository.save(
                     Book.builder().isbn(getIsbn())
                             .title(FAKER.book().title())
                             .author(FAKER.book().author())
@@ -36,6 +42,6 @@ public class BookRunner implements CommandLineRunner {
             );
             LOGGER.info("Book inserted: {}", book);
         }
-        LOGGER.info("All books inserted, count: {}", repository.findAll().size());
+        LOGGER.info("All books inserted, count: {}", repository.count());
     }
 }
