@@ -4,7 +4,6 @@ import hu.unideb.model.Reader;
 import hu.unideb.repository.ReaderRepository;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -28,12 +27,12 @@ public class ReaderControllerImpl implements ReaderController {
 
     @Override
     public Reader createReader(@NonNull Reader reader) {
-        return repository.createOne(reader);
+        return repository.save(reader);
     }
 
     @Override
     public Reader updateReader(@NonNull Reader reader) {
-        return repository.updateOne(reader);
+        return repository.save(reader);
     }
 
     @Override

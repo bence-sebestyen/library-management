@@ -26,12 +26,12 @@ public class BookControllerImpl implements BookController {
 
     @Override
     public Book createBook(@NonNull Book book) {
-        return repository.createOne(book);
+        return repository.save(book);
     }
 
     @Override
     public Book updateBook(@NonNull Book book) {
-        return repository.updateOne(book);
+        return repository.save(book);
     }
 
     @Override
