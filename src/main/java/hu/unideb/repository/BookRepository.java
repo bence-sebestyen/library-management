@@ -1,19 +1,12 @@
 package hu.unideb.repository;
 
 import hu.unideb.model.Book;
-import lombok.NonNull;
-
-import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
-public interface BookRepository {
-    List<Book> findAll();
+public interface BookRepository extends JpaRepository<Book, String> {
 
-    Optional<Book> findByIsbn(@NonNull String isbn);
+    Optional<Book> findByIsbn( String isbn);
 
-    Book createOne(@NonNull Book book);
-
-    Book updateOne(@NonNull Book book);
-
-    void deleteByIsbn(@NonNull String isbn);
+    void deleteByIsbn(String isbn);
 }

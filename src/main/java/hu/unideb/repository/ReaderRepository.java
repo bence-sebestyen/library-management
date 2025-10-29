@@ -1,20 +1,13 @@
 package hu.unideb.repository;
 
 import hu.unideb.model.Reader;
-import lombok.NonNull;
-
-import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
-public interface ReaderRepository {
-    List<Reader> findAll();
+public interface ReaderRepository extends JpaRepository<Reader, String> {
 
-    Optional<Reader> findByLibraryCardNumber(@NonNull String libraryCardNumber);
+    Optional<Reader> findByLibraryCardNumber(String libraryCardNumber);
 
-    Reader createOne(@NonNull Reader reader);
-
-    Reader updateOne(@NonNull Reader reader);
-
-    void deleteByLibraryCardNumber(@NonNull String libraryCardNumber);
+    void deleteByLibraryCardNumber(String libraryCardNumber);
 
 }
