@@ -28,46 +28,48 @@ function BookForm({ onBookAdded }) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="form-control border-0 gap-3 mt-4 d-flex flex-column"
-    >
-      <input
-        class="form-control"
-        name="isbn"
-        value={form.isbn}
-        onChange={handleChange}
-        placeholder="ISBN"
-        required
-      />
-      <input
-        class="form-control"
-        name="title"
-        value={form.title}
-        onChange={handleChange}
-        placeholder="Title"
-        required
-      />
-      <input
-        class="form-control"
-        name="author"
-        value={form.author}
-        onChange={handleChange}
-        placeholder="Author"
-        required
-      />
-      <input
-        class="form-control"
-        name="genre"
-        value={form.genre}
-        onChange={handleChange}
-        placeholder="Genre"
-        required
-      />
-      <button class="btn btn-primary" type="submit">
-        Add Book
-      </button>
-    </form>
+    <div className="container">
+      <form
+        onSubmit={handleSubmit}
+        className="form-control border-0 gap-3 mt-4 d-flex flex-column"
+      >
+        <input
+          class="form-control"
+          name="isbn"
+          value={form.isbn}
+          onChange={handleChange}
+          placeholder="ISBN"
+          required
+        />
+        <input
+          class="form-control"
+          name="title"
+          value={form.title}
+          onChange={handleChange}
+          placeholder="Title"
+          required
+        />
+        <input
+          class="form-control"
+          name="author"
+          value={form.author}
+          onChange={handleChange}
+          placeholder="Author"
+          required
+        />
+        <input
+          class="form-control"
+          name="genre"
+          value={form.genre}
+          onChange={handleChange}
+          placeholder="Genre"
+          required
+        />
+        <button class="btn btn-primary" type="submit">
+          Add Book
+        </button>
+      </form>
+    </div>
   );
 }
 

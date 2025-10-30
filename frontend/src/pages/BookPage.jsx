@@ -2,7 +2,9 @@ import React, { useState, useEffect, use } from "react";
 import BookList from "../components/BookList";
 import bookApi from "../api/bookApi";
 import BookForm from "../components/BookForm";
+import Modal from "../components/Modal";
 import "../App.css";
+import SearchForm from "../components/SearchForm";
 
 function BookPage() {
   const [books, setBooks] = useState([]);
@@ -19,47 +21,47 @@ function BookPage() {
     fetchBooks();
   }, []);
 
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(null);
 
   return (
     <>
       <div className="d-flex justify-content-center align-items-center w-100 gap-5 mt-3 mb-3">
         <button
           class="btn btn-outline-primary"
-          onClick={() => setShowForm(true)}
+          onClick={() => setShowForm("add")}
         >
           Add
         </button>
         <button
           class="btn btn-outline-primary"
-          onClick={() => setShowForm(true)}
+          onClick={() => setShowForm("search")}
         >
           Search
         </button>
         <button
           class="btn btn-outline-primary"
-          onClick={() => setShowForm(true)}
+          onClick={() => setShowForm("filter")}
         >
           Filter
         </button>
         <button
           class="btn btn-outline-primary"
-          onClick={() => setShowForm(true)}
+          onClick={() => setShowForm("sort")}
         >
           Sort
         </button>
       </div>
 
-      {showForm && (
-        <div className="overlay">
-          <div className="popup">
-            <button
-              className="btn btn-close"
-              onClick={() => setShowForm(false)}
-            ></button>
-            <BookForm />
-          </div>
-        </div>
+      {showForm === "add" && (
+        <Modal isOpen={true} onClose={() => setShowForm(null)}>
+          <BookForm />
+        </Modal>
+      )}
+
+      {showForm === "search" && (
+        <Modal isOpen={true} onClose={() => setShowForm(null)}>
+          <SearchForm />
+        </Modal>
       )}
 
       <BookList books={books} />

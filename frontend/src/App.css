@@ -16,7 +16,7 @@
   border-radius: 12px;
   position: relative;
   width: 400px;
-  height: 45%;
+  height: fit-content;
   max-width: 90%;
 }
 
