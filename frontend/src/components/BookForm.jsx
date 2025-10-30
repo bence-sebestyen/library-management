@@ -28,7 +28,10 @@ function BookForm({ onBookAdded }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form
+      onSubmit={handleSubmit}
+      className="form-control border-0 gap-3 mt-4 d-flex flex-column"
+    >
       <input
         class="form-control"
         name="isbn"

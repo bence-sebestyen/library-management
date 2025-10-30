@@ -20,14 +20,12 @@ function AppContent() {
   return (
     <>
       {!hideNavBar && <NavBar />}
-      <div className="">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/books" element={<BookPage />} />
-          <Route path="/readers" element={<ReaderPage />} />
-        </Routes>
-      </div>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/books" element={<BookPage />} />
+        <Route path="/readers" element={<ReaderPage />} />
+      </Routes>
     </>
   );
 }
