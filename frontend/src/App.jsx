@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import BookPage from "./pages/BookPage";
 import ReaderPage from "./pages/ReaderPage";
 import NavBar from "./components/NavBar";
@@ -8,7 +8,18 @@ import LoginPage from "./pages/LoginPage";
 function App() {
   return (
     <BrowserRouter>
-      <NavBar />
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+function AppContent() {
+  const location = useLocation();
+  const hideNavBar = location.pathname === "/login";
+
+  return (
+    <>
+      {!hideNavBar && <NavBar />}
       <div className="">
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -17,7 +28,7 @@ function App() {
           <Route path="/readers" element={<ReaderPage />} />
         </Routes>
       </div>
-    </BrowserRouter>
+    </>
   );
 }
 
