@@ -37,6 +37,16 @@ export const bookApi = {
       throw error;
     }
   },
+
+  delete: async (isbn) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/${isbn}`, {
+        method: "DELETE",
+      });
+    } catch (error) {
+      console.log("Delete book failed: ", error);
+    }
+  },
 };
 
 export default bookApi;
