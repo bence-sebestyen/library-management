@@ -4,6 +4,7 @@ import hu.unideb.model.Book;
 import hu.unideb.repository.BookRepository;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -35,6 +36,7 @@ public class BookControllerImpl implements BookController {
     }
 
     @Override
+    @Transactional
     public void deleteBook(@NonNull String isbn) {
         repository.deleteByIsbn(isbn);
     }
