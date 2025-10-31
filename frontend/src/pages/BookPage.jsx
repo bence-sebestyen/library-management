@@ -1,4 +1,4 @@
-import React, { useState, useEffect, use } from "react";
+import React, { useState, useEffect } from "react";
 import BookList from "../components/BookList";
 import bookApi from "../api/bookApi";
 import BookForm from "../components/BookForm";
@@ -22,6 +22,11 @@ function BookPage() {
   }, []);
 
   const [showForm, setShowForm] = useState(null);
+
+  async function handleDelete(isbn) {
+    await bookApi.delete(isbn);
+    setBooks((books) => books.filter((b) => b.isbn !== isbn));
+  }
 
   return (
     <>
@@ -64,7 +69,7 @@ function BookPage() {
         </Modal>
       )}
 
-      <BookList books={books} />
+      <BookList books={books} onDelete={handleDelete} />
     </>
   );
 }
