@@ -3,6 +3,7 @@ package hu.unideb.model;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.*;
 
 import java.time.OffsetDateTime;
@@ -12,7 +13,8 @@ import java.time.OffsetDateTime;
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Builder
-@Entity(name = "READERS")
+@Entity
+@Table(name = "READERS")
 public class Reader {
     @EqualsAndHashCode.Include
     @Id

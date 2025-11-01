@@ -2,6 +2,7 @@ package hu.unideb.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.*;
 
 @Data
@@ -9,7 +10,8 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Builder
-@Entity(name = "BOOKS")
+@Entity
+@Table(name = "BOOKS")
 public class Book {
     @EqualsAndHashCode.Include
     @Id
