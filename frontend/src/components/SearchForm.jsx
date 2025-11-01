@@ -30,6 +30,7 @@ function SearchForm() {
               type="text"
               className="form-control mt-3 mb-4"
               placeholder="ISBN"
+              required
               onChange={(e) => setSearchIsbn(e.target.value)}
             ></input>
             <button className="btn btn-primary w-100" type="submit">
