@@ -34,7 +34,7 @@ function BookForm({ onBookAdded }) {
         className="form-control border-0 gap-3 mt-4 d-flex flex-column"
       >
         <input
-          class="form-control"
+          className="form-control"
           name="isbn"
           value={form.isbn}
           onChange={handleChange}
@@ -42,7 +42,7 @@ function BookForm({ onBookAdded }) {
           required
         />
         <input
-          class="form-control"
+          className="form-control"
           name="title"
           value={form.title}
           onChange={handleChange}
@@ -50,7 +50,7 @@ function BookForm({ onBookAdded }) {
           required
         />
         <input
-          class="form-control"
+          className="form-control"
           name="author"
           value={form.author}
           onChange={handleChange}
@@ -58,14 +58,14 @@ function BookForm({ onBookAdded }) {
           required
         />
         <input
-          class="form-control"
+          className="form-control"
           name="genre"
           value={form.genre}
           onChange={handleChange}
           placeholder="Genre"
           required
         />
-        <button class="btn btn-primary" type="submit">
+        <button className="btn btn-primary" type="submit">
           Add Book
         </button>
       </form>
