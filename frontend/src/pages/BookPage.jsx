@@ -28,29 +28,34 @@ function BookPage() {
     setBooks((books) => books.filter((b) => b.isbn !== isbn));
   }
 
+  async function handleUpdate(book) {
+    await bookApi.update(book);
+    setBooks((books) => books.map((b) => (b.isbn === book.isbn ? book : b)));
+  }
+
   return (
     <>
       <div className="d-flex justify-content-center align-items-center w-100 gap-5 mt-3 mb-3">
         <button
-          class="btn btn-outline-primary"
+          className="btn btn-outline-primary"
           onClick={() => setShowForm("add")}
         >
           Add
         </button>
         <button
-          class="btn btn-outline-primary"
+          className="btn btn-outline-primary"
           onClick={() => setShowForm("search")}
         >
           Search
         </button>
         <button
-          class="btn btn-outline-primary"
+          className="btn btn-outline-primary"
           onClick={() => setShowForm("filter")}
         >
           Filter
         </button>
         <button
-          class="btn btn-outline-primary"
+          className="btn btn-outline-primary"
           onClick={() => setShowForm("sort")}
         >
           Sort
@@ -69,7 +74,7 @@ function BookPage() {
         </Modal>
       )}
 
-      <BookList books={books} onDelete={handleDelete} />
+      <BookList books={books} onDelete={handleDelete} onUpdate={handleUpdate} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import BookRow from "./BookRow";
 
-function BookList({ books, onDelete }) {
+function BookList({ books, onDelete, onUpdate }) {
   return (
     <table className="table table-striped text-center">
       <thead>
@@ -13,7 +13,12 @@ function BookList({ books, onDelete }) {
       </thead>
       <tbody>
         {books.map((book) => (
-          <BookRow key={book.isbn} book={book} onDelete={onDelete} />
+          <BookRow
+            key={book.isbn}
+            book={book}
+            onDelete={onDelete}
+            onUpdate={onUpdate}
+          />
         ))}
       </tbody>
     </table>
