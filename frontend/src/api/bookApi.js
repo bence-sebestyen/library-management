@@ -47,6 +47,21 @@ export const bookApi = {
       console.log("Delete book failed: ", error);
     }
   },
+
+  update: async (book) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(book),
+      });
+      if (!res.ok) throw new Error("Update book failed");
+      return await res.json();
+    } catch (error) {
+      console.log("Update book failed: ", error);
+      throw error;
+    }
+  },
 };
 
 export default bookApi;
