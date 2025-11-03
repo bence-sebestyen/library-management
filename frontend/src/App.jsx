@@ -4,6 +4,7 @@ import ReaderPage from "./pages/ReaderPage";
 import NavBar from "./components/NavBar";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
 
 function App() {
   return (
@@ -15,7 +16,8 @@ function App() {
 
 function AppContent() {
   const location = useLocation();
-  const hideNavBar = location.pathname === "/login";
+  const hideNavBar =
+    location.pathname === "/login" || location.pathname === "/register";
 
   return (
     <>
@@ -23,6 +25,7 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="/books" element={<BookPage />} />
         <Route path="/readers" element={<ReaderPage />} />
       </Routes>
