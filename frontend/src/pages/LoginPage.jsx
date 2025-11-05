@@ -1,5 +1,7 @@
 import { useState } from "react";
 import authApi from "../api/authApi";
+import { useNavigate } from "react-router-dom";
+import Alert from "../components/Alert";
 
 function LoginPage() {
   const [formData, setFormData] = useState({
@@ -14,13 +16,16 @@ function LoginPage() {
     });
   };
 
+  const navigate = useNavigate();
+
   async function handleSubmit(e) {
     e.preventDefault();
     try {
       const token = await authApi.login(formData);
       localStorage.setItem("token", token);
+      navigate("/");
     } catch (error) {
-      console.error("Hibás bejelentkezés: " + error);
+      console.error("Login Error: " + error);
     }
   }
 

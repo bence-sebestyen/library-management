@@ -1,5 +1,32 @@
+import { useState } from "react";
+import authApi from "../api/authApi";
+import { useNavigate } from "react-router-dom";
+
 function RegisterPage() {
-  function handleSubmit() {}
+  const [formData, setFormData] = useState({
+    username: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const navigate = useNavigate();
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    try {
+      const res = await authApi.register(formData);
+      console.log(res);
+      navigate("/login");
+    } catch (error) {
+      console.error("Registration error: " + error);
+    }
+  }
 
   return (
     <form
@@ -10,30 +37,47 @@ function RegisterPage() {
         <h1 className="mb-4">Sign up</h1>
         <div className="d-flex gap-3">
           <input
+            name="firstname"
             type="text"
             placeholder="First name"
             className="form-control w-50"
+            onChange={handleChange}
+            required
           />
           <input
+            name="lastname"
             type="text"
             placeholder="Last name"
             className="form-control w-50"
+            onChange={handleChange}
+            required
           />
         </div>
         <input
           type="text"
+          name="username"
           placeholder="Username"
           className="form-control w-100"
+          onChange={handleChange}
+          value={formData.username}
+          required
         />
         <input
+          name="email"
           type="email"
           placeholder="E-mail"
           className="form-control w-100"
+          onChange={handleChange}
+          required
         />
         <input
+          name="password"
           type="password"
           placeholder="Password"
           className="form-control w-100"
+          onChange={handleChange}
+          value={formData.password}
+          required
         />
         <button type="submit" className="btn btn-primary w-100 mb-4">
           Sign up
