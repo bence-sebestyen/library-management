@@ -5,6 +5,7 @@ import NavBar from "./components/NavBar";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -23,11 +24,36 @@ function AppContent() {
     <>
       {!hideNavBar && <NavBar />}
       <Routes>
-        <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/books" element={<BookPage />} />
-        <Route path="/readers" element={<ReaderPage />} />
+
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              {" "}
+              <HomePage />{" "}
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/books"
+          element={
+            <ProtectedRoute>
+              {" "}
+              <BookPage />{" "}
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/readers"
+          element={
+            <ProtectedRoute>
+              {" "}
+              <ReaderPage />{" "}
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </>
   );
