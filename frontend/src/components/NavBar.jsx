@@ -14,6 +14,16 @@ function NavBar() {
           Readers
         </NavLink>
       </div>
+      <div className="ms-auto me-2">
+        <NavLink to="/login">
+          <button
+            className="btn btn-outline-danger"
+            onClick={() => localStorage.clear()}
+          >
+            Log out
+          </button>
+        </NavLink>
+      </div>
     </nav>
   );
 }
