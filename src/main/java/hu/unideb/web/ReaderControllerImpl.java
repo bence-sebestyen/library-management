@@ -4,12 +4,14 @@ import hu.unideb.model.Reader;
 import hu.unideb.repository.ReaderRepository;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class ReaderControllerImpl implements ReaderController {
 
     private final ReaderRepository repository;

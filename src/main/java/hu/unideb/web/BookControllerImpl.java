@@ -5,12 +5,14 @@ import hu.unideb.repository.BookRepository;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class BookControllerImpl implements BookController {
 
     private final BookRepository repository;
