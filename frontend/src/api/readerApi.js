@@ -19,7 +19,7 @@ export const readerApi = {
     }
   },
 
-  getByCardNumber: async (cardNumber) => {
+  getById: async (cardNumber) => {
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(`${API_BASE_URL}/${cardNumber}`, {
@@ -68,6 +68,25 @@ export const readerApi = {
       });
     } catch (error) {
       console.log("Delete reader failed: ", error);
+    }
+  },
+
+  update: async (reader) => {
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch(`${API_BASE_URL}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(reader),
+      });
+      if (!res.ok) throw new Error("Update reader failed");
+      return await res.json();
+    } catch (error) {
+      console.log("Update reader failed: ", error);
+      throw error;
     }
   },
 };

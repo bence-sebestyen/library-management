@@ -19,7 +19,7 @@ export const bookApi = {
     }
   },
 
-  getByIsbn: async (isbn) => {
+  getById: async (isbn) => {
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(`${API_BASE_URL}/${isbn}`, {

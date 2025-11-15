@@ -8,7 +8,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @AllArgsConstructor
@@ -35,6 +37,9 @@ public class ReaderControllerImpl implements ReaderController {
 
     @Override
     public Reader updateReader(@NonNull Reader reader) {
+        Optional<Reader> prevReader = repository.findByLibraryCardNumber(reader.getLibraryCardNumber());
+        reader.setCreated(prevReader.get().getCreated());
+        reader.setUpdated(OffsetDateTime.now());
         return repository.save(reader);
     }
 

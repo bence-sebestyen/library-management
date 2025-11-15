@@ -1,11 +1,13 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import BookPage from "./pages/BookPage";
-import ReaderPage from "./pages/ReaderPage";
+import EntityPage from "./pages/EntityPage";
 import NavBar from "./components/NavBar";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import bookApi from "./api/bookApi";
+import readerApi from "./api/readerApi";
+import "./App.css";
 
 function App() {
   return (
@@ -41,7 +43,11 @@ function AppContent() {
           element={
             <ProtectedRoute>
               {" "}
-              <BookPage />{" "}
+              <EntityPage
+                api={bookApi}
+                columns={["ISBN", "Title", "Author", "Genre"]}
+                id={"isbn"}
+              />{" "}
             </ProtectedRoute>
           }
         />
@@ -50,7 +56,17 @@ function AppContent() {
           element={
             <ProtectedRoute>
               {" "}
-              <ReaderPage />{" "}
+              <EntityPage
+                api={readerApi}
+                columns={[
+                  "Library Card Number",
+                  "Name",
+                  "E-mail",
+                  "Created",
+                  "Updated",
+                ]}
+                id={"libraryCardNumber"}
+              />{" "}
             </ProtectedRoute>
           }
         />

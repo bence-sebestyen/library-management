@@ -1,57 +1,54 @@
 import { useState } from "react";
-import bookApi from "../api/bookApi";
 
-function SearchForm() {
-  const [searchIsbn, setSearchIsbn] = useState(null);
-  const [bookFound, setBookFound] = useState(null);
-  const [bookNotFound, setBookNotFound] = useState(false);
+function SearchForm({ api, id, formFields, columns }) {
+  const [searchId, setSearchId] = useState(null);
+  const [itemFound, setItemFound] = useState(null);
+  const [itemNotFound, setItemNotFound] = useState(false);
 
   async function handleSearch(e) {
     e.preventDefault();
     try {
-      const res = await bookApi.getByIsbn(searchIsbn);
-      setBookFound(res);
+      const res = await api.getById(searchId);
+      setItemFound(res);
     } catch (error) {
-      setBookNotFound(true);
-      console.log("Search book failed: ", error);
+      setItemNotFound(true);
+      console.log("Search failed: ", error);
     }
   }
 
   return (
     <div className="container d-flex justify-content-center align-items-center h-100 ">
-      {!bookNotFound && !bookFound && (
+      {!itemNotFound && !itemFound && (
         <form
           className="form-control border-0 mt-4 d-flex flex-column justify-content-center align-items-center"
           onSubmit={handleSearch}
         >
-          <label>
-            Enter the ISBN of the book to search for
-            <input
-              type="text"
-              className="form-control mt-3 mb-4"
-              placeholder="ISBN"
-              required
-              onChange={(e) => setSearchIsbn(e.target.value)}
-            ></input>
-            <button className="btn btn-primary w-100" type="submit">
-              Search
-            </button>
-          </label>
+          <input
+            type="text"
+            className="form-control mt-3 mb-4"
+            placeholder={columns[0]}
+            required
+            onChange={(e) => setSearchId(e.target.value)}
+          />
+          <button className="btn btn-primary w-100" type="submit">
+            Search
+          </button>
         </form>
       )}
 
-      {bookFound && (
+      {itemFound && (
         <div className="container d-flex justify-content-center align-items-center flex-column gap-3">
-          <label>ISBN: {bookFound.isbn}</label>
-          <label>Title: {bookFound.title}</label>
-          <label>Author: {bookFound.author}</label>
-          <label>Genre: {bookFound.genre}</label>
+          {formFields.map((field, index) => (
+            <label key={field}>
+              {columns[index]}: {itemFound[field]}
+            </label>
+          ))}
         </div>
       )}
 
-      {bookNotFound && (
+      {itemNotFound && (
         <div className="container d-flex justify-content-center align-items-center flex-column gap-3">
-          <label className="fs-4">Book not found</label>
+          <label className="fs-4">Item not found</label>
         </div>
       )}
     </div>
