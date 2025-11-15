@@ -4,6 +4,7 @@ import hu.unideb.model.Reader;
 import hu.unideb.repository.ReaderRepository;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -38,6 +39,7 @@ public class ReaderControllerImpl implements ReaderController {
     }
 
     @Override
+    @Transactional
     public void deleteReader(@NonNull String cardNumber) {
         repository.deleteByLibraryCardNumber(cardNumber);
     }

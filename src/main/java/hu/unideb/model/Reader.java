@@ -1,9 +1,7 @@
 package hu.unideb.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.OffsetDateTime;
@@ -24,9 +22,20 @@ public class Reader {
 
     private String email;
 
-    @JsonFormat(pattern = "yyyy.MM.dd HH:mm:ss", timezone = "Europe/Budapest")
+    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
     private OffsetDateTime created;
 
-    @JsonFormat(pattern = "yyyy.MM.dd HH:mm:ss", timezone = "Europe/Budapest")
+    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
     private OffsetDateTime updated;
+
+    @PrePersist
+    protected void onCreate() {
+        created = OffsetDateTime.now();
+        updated = OffsetDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updated = OffsetDateTime.now();
+    }
 }
