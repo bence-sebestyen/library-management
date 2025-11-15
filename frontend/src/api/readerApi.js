@@ -22,7 +22,7 @@ export const readerApi = {
   getByCardNumber: async (cardNumber) => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`${API_BASE_URL}/${isbn}`, {
+      const res = await fetch(`${API_BASE_URL}/${cardNumber}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -34,6 +34,40 @@ export const readerApi = {
     } catch (error) {
       console.error("Reader API getByCardNumber error:", error);
       throw error;
+    }
+  },
+
+  create: async (reader) => {
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch(`${API_BASE_URL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(reader),
+      });
+      if (!res.ok) throw new Error("Create reader failed");
+      return await res.json();
+    } catch (error) {
+      console.error("Reader API create error:", error);
+      throw error;
+    }
+  },
+
+  delete: async (libraryCardNumber) => {
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch(`${API_BASE_URL}/${libraryCardNumber}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+    } catch (error) {
+      console.log("Delete reader failed: ", error);
     }
   },
 };
