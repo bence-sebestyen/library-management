@@ -33,19 +33,21 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
           {mouseEnter && (
             <div className="d-flex justify-content-center align-items-center gap-4">
               <button
-                className="btn btn-outline-warning"
+                className="btn btn-warning me-2 rounded-5"
+                style={{ fontSize: "1.25rem" }}
                 onClick={() => {
                   setButtonPressed("update");
                   setForm(item);
                 }}
               >
-                Update
+                <i className="bi bi-pencil-square"></i>
               </button>
               <button
-                className="btn btn-outline-danger"
+                className="btn btn-danger ms-2 rounded-5"
+                style={{ fontSize: "1.25rem" }}
                 onClick={() => setButtonPressed("delete")}
               >
-                Delete
+                <i className="bi bi-x-circle"></i>
               </button>
             </div>
           )}
@@ -55,7 +57,7 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
       {buttonPressed === "delete" && (
         <Modal isOpen={true} onClose={() => setButtonPressed(null)}>
           <div className="container">
-            <h3 className="mt-5">Are you sure?</h3>
+            <h3 className="mt-5 text-center">Are you sure?</h3>
             <button
               className="btn btn-danger mt-5 mb-3 w-100"
               onClick={() => {

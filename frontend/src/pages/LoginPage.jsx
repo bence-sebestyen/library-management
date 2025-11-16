@@ -1,7 +1,6 @@
 import { useState } from "react";
 import authApi from "../api/authApi";
 import { useNavigate } from "react-router-dom";
-import Alert from "../components/Alert";
 
 function LoginPage() {
   const [formData, setFormData] = useState({

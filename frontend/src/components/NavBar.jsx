@@ -2,18 +2,18 @@ import { NavLink } from "react-router-dom";
 
 function NavBar() {
   return (
-    <nav className="navbar navbar-expand-lg bg-primary px-4 nav-underline me-2">
+    <nav className="navbar navbar-expand-lg bg-dark px-4 nav-underline me-2">
       <NavLink className="navbar-brand text-light" to="/">
         <img
           src="/library-title-logo.svg"
           alt="Library Logo"
-          width="30"
-          height="30"
-          className="d-inline-block align-top me-3"
+          width="40"
+          height="40"
+          className="d-inline-block  me-3"
         />
         Library Management
       </NavLink>
-      <div className="navbar-nav ms-3 mt-1 mb-1 gap-4">
+      <div className="navbar-nav ms-5 gap-4">
         <NavLink className="nav-link text-light" to="/books">
           Books
         </NavLink>
@@ -28,6 +28,7 @@ function NavBar() {
             onClick={() => localStorage.clear()}
           >
             Log out
+            <i className="bi bi-box-arrow-right ms-2"></i>
           </button>
         </NavLink>
       </div>

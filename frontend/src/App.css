@@ -9,6 +9,7 @@
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  backdrop-filter: blur(0.2rem);
 }
 
 .popup {
@@ -32,7 +33,20 @@
 .navbar-brand {
   font-family: "Roboto", sans-serif;
   font-optical-sizing: auto;
-  font-weight: 450;
+  font-weight: 300;
   font-style: italic;
   font-variation-settings: "wdth" 100;
+}
+
+* {
+  font-family: "Roboto", sans-serif;
+}
+
+.nav-link {
+  font-weight: 250;
+  font-size: medium;
+}
+
+th {
+  cursor: pointer;
 }

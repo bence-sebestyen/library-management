@@ -8,6 +8,10 @@ function EntityPage({ api, id, columns }) {
   const [items, setItems] = useState([]);
   const [showForm, setShowForm] = useState(null);
   const [formFields, setFormFields] = useState([]);
+  const [sortConfig, setSortConfig] = useState({
+    field: null,
+    direction: "asc",
+  });
 
   useEffect(() => {
     async function fetchItems() {
@@ -37,36 +41,52 @@ function EntityPage({ api, id, columns }) {
     );
   }
 
+  function handleSort(field) {
+    const direction = sortConfig.direction === "asc" ? "desc" : "asc";
+    setSortConfig({ field, direction });
+
+    const sorted = [...items].sort((a, b) => {
+      if (a[field] < b[field]) {
+        return sortConfig.direction === "asc" ? -1 : 1;
+      }
+      if (a[field] > b[field]) {
+        return sortConfig.direction === "asc" ? 1 : -1;
+      }
+      return 0;
+    });
+    setItems(sorted);
+    return direction;
+  }
+
   function handleAdded(newItem) {
     setItems((prevItems) => [...prevItems, newItem]);
+    setShowForm(null);
   }
 
   return (
-    <>
-      <div className="d-flex justify-content-center align-items-center w-100 gap-5 mt-3 mb-3">
+    <div className="container mt-5">
+      <div className="d-flex justify-content-center align-items-center gap-3 mb-2 ms-3">
         <button
-          className="btn btn-outline-primary"
-          onClick={() => setShowForm("add")}
-        >
-          Add
-        </button>
-        <button
-          className="btn btn-outline-primary"
+          className="btn btn-primary rounded-pill"
           onClick={() => setShowForm("search")}
         >
+          <i className="bi bi-search me-2"></i>
           Search
         </button>
         <button
-          className="btn btn-outline-primary"
+          className="btn btn-primary rounded-pill"
           onClick={() => setShowForm("filter")}
         >
+          <i className="bi bi-funnel me-2"></i>
           Filter
         </button>
+
         <button
-          className="btn btn-outline-primary"
-          onClick={() => setShowForm("sort")}
+          className="btn btn-success ms-auto me-3 rounded-1"
+          onClick={() => setShowForm("add")}
         >
-          Sort
+          <i className="bi bi-plus-circle me-2"></i>
+          Add
         </button>
       </div>
 
@@ -98,8 +118,9 @@ function EntityPage({ api, id, columns }) {
         id={id}
         onDelete={handleDelete}
         onUpdate={handleUpdate}
+        onSort={handleSort}
       />
-    </>
+    </div>
   );
 }
 
