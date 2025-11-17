@@ -31,11 +31,7 @@
 }
 
 .navbar-brand {
-  font-family: "Roboto", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 300;
-  font-style: italic;
-  font-variation-settings: "wdth" 100;
+  font-family: "DM Serif Text", sans-serif;
 }
 
 * {
@@ -49,4 +45,72 @@
 
 th {
   cursor: pointer;
+}
+
+.number {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+tbody {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in-out forwards;
+  display: table-row-group;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+th.isbn,
+td.isbn {
+  width: 13rem;
+}
+
+th.title,
+td.title {
+  width: 22rem;
+}
+
+th.author,
+td.author {
+  width: 17rem;
+}
+
+th.genre,
+td.genre {
+  width: 15rem;
+}
+
+th.actions,
+td.actions {
+  width: 10rem;
+}
+
+th.libraryCardNumber,
+td.libraryCardNumber {
+  width: 12rem;
+}
+
+th.name,
+td.name {
+  width: 12rem;
+}
+
+th.email,
+td.email {
+  width: 20rem;
+}
+
+th.created,
+td.created,
+th.updated,
+td.updated {
+  width: 13rem;
+}
+
+.table {
+  table-layout: fixed;
 }

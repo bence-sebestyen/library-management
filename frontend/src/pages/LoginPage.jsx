@@ -1,6 +1,7 @@
 import { useState } from "react";
 import authApi from "../api/authApi";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 function LoginPage() {
   const [formData, setFormData] = useState({
@@ -22,9 +23,10 @@ function LoginPage() {
     try {
       const token = await authApi.login(formData);
       localStorage.setItem("token", token);
+      toast.success("Login successful");
       navigate("/");
     } catch (error) {
-      console.error("Login Error: " + error);
+      toast.error("Invalid username or password");
     }
   }
 

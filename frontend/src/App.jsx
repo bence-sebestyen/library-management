@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import EntityPage from "./pages/EntityPage";
 import NavBar from "./components/NavBar";
 import HomePage from "./pages/HomePage";
@@ -8,6 +10,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import bookApi from "./api/bookApi";
 import readerApi from "./api/readerApi";
 import "./App.css";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
@@ -44,6 +47,7 @@ function AppContent() {
             <ProtectedRoute>
               {" "}
               <EntityPage
+                type={"Book"}
                 api={bookApi}
                 columns={["ISBN", "Title", "Author", "Genre"]}
                 id={"isbn"}
@@ -57,6 +61,7 @@ function AppContent() {
             <ProtectedRoute>
               {" "}
               <EntityPage
+                type={"Reader"}
                 api={readerApi}
                 columns={[
                   "Library Card Number",
@@ -71,6 +76,23 @@ function AppContent() {
           }
         />
       </Routes>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          success: {
+            style: {
+              background: "green",
+              color: "white",
+            },
+          },
+          error: {
+            style: {
+              background: "red",
+              color: "white",
+            },
+          },
+        }}
+      />
     </>
   );
 }

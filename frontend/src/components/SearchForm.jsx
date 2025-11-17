@@ -1,6 +1,7 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
 
-function SearchForm({ api, id, formFields, columns }) {
+function SearchForm({ type, api, id, formFields, columns }) {
   const [searchId, setSearchId] = useState(null);
   const [itemFound, setItemFound] = useState(null);
   const [itemNotFound, setItemNotFound] = useState(false);
@@ -12,13 +13,14 @@ function SearchForm({ api, id, formFields, columns }) {
       setItemFound(res);
     } catch (error) {
       setItemNotFound(true);
+      toast.error(type + " not found!");
       console.log("Search failed: ", error);
     }
   }
 
   return (
     <div className="container d-flex justify-content-center align-items-center h-100 ">
-      {!itemNotFound && !itemFound && (
+      {!itemFound && (
         <form
           className="form-control border-0 mt-4 d-flex flex-column justify-content-center align-items-center"
           onSubmit={handleSearch}
@@ -43,12 +45,6 @@ function SearchForm({ api, id, formFields, columns }) {
               {columns[index]}: {itemFound[field]}
             </label>
           ))}
-        </div>
-      )}
-
-      {itemNotFound && (
-        <div className="container d-flex justify-content-center align-items-center flex-column gap-3">
-          <label className="fs-4">Item not found</label>
         </div>
       )}
     </div>

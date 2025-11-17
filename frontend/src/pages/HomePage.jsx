@@ -44,7 +44,7 @@ function HomePage() {
               style={{ fontSize: "3rem", color: "#0d6efd" }}
             ></i>
             <h5 className="card-title fw-bold">Books</h5>
-            <p className="card-text fs-4 text-secondary">{bookCount}</p>
+            <p className="card-text fs-4 text-secondary number">{bookCount}</p>
           </div>
         </div>
         <div className="card text-center shadow-lg rounded-5 p-3">
@@ -54,7 +54,9 @@ function HomePage() {
               style={{ fontSize: "3rem", color: "#0d6efd" }}
             ></i>
             <h5 className="card-title fw-bold">Readers</h5>
-            <p className="card-text fs-4 text-secondary">{readerCount}</p>
+            <p className="card-text fs-4 text-secondary number">
+              {readerCount}
+            </p>
           </div>
         </div>
       </div>

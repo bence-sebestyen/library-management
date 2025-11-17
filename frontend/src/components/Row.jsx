@@ -26,15 +26,17 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
         onMouseLeave={() => setMouseEnter(false)}
       >
         {formFields.map((field) => (
-          <td key={field}>{item[field]}</td>
+          <td key={field} className={field}>
+            {item[field]}
+          </td>
         ))}
 
-        <td className="col-md-2">
+        <td>
           {mouseEnter && (
-            <div className="d-flex justify-content-center align-items-center gap-4">
+            <div className="d-flex justify-content-center align-items-center gap-3">
               <button
-                className="btn btn-warning me-2 rounded-5"
-                style={{ fontSize: "1.25rem" }}
+                className="btn btn-warning me-1 rounded-5"
+                style={{ fontSize: "1rem" }}
                 onClick={() => {
                   setButtonPressed("update");
                   setForm(item);
@@ -43,8 +45,8 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
                 <i className="bi bi-pencil-square"></i>
               </button>
               <button
-                className="btn btn-danger ms-2 rounded-5"
-                style={{ fontSize: "1.25rem" }}
+                className="btn btn-danger ms-1 rounded-5"
+                style={{ fontSize: "1rem" }}
                 onClick={() => setButtonPressed("delete")}
               >
                 <i className="bi bi-x-circle"></i>

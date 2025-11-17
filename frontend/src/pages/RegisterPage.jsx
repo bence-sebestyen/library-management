@@ -1,6 +1,7 @@
 import { useState } from "react";
 import authApi from "../api/authApi";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 function RegisterPage() {
   const [formData, setFormData] = useState({
@@ -21,9 +22,10 @@ function RegisterPage() {
     e.preventDefault();
     try {
       const res = await authApi.register(formData);
-      console.log(res);
+      toast.success("Account created successfully!");
       navigate("/login");
     } catch (error) {
+      toast.error("Please try again!");
       console.error("Registration error: " + error);
     }
   }

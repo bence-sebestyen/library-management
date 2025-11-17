@@ -29,7 +29,7 @@ function CreateForm({ onItemAdded, api, formFields, columns }) {
         return initial;
       });
     } catch (error) {
-      console.error("Create item failed:", error);
+      toast.error("Something went wrong!");
     }
   };
 
