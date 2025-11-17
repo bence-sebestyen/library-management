@@ -3,11 +3,13 @@ import List from "../components/List";
 import Modal from "../components/Modal";
 import CreateForm from "../components/CreateForm";
 import SearchForm from "../components/SearchForm";
+import toast, { Toaster } from "react-hot-toast";
 
-function EntityPage({ api, id, columns }) {
+function EntityPage({ type, api, id, columns }) {
   const [items, setItems] = useState([]);
   const [showForm, setShowForm] = useState(null);
   const [formFields, setFormFields] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [sortConfig, setSortConfig] = useState({
     field: null,
     direction: "asc",
@@ -16,6 +18,7 @@ function EntityPage({ api, id, columns }) {
   useEffect(() => {
     async function fetchItems() {
       try {
+        setIsLoading(true);
         const data = await api.getAll();
         setItems(data);
 
@@ -24,6 +27,8 @@ function EntityPage({ api, id, columns }) {
         }
       } catch (error) {
         console.error("Failed to fetch items:", error);
+      } finally {
+        setIsLoading(false);
       }
     }
     fetchItems();
@@ -32,6 +37,7 @@ function EntityPage({ api, id, columns }) {
   async function handleDelete(itemId) {
     await api.delete(itemId);
     setItems((items) => items.filter((i) => i[id] !== itemId));
+    toast.success(type + " deleted");
   }
 
   async function handleUpdate(item) {
@@ -39,6 +45,7 @@ function EntityPage({ api, id, columns }) {
     setItems((items) =>
       items.map((i) => (i[id] === updated[id] ? updated : i))
     );
+    toast.success(type + " updated successfully!");
   }
 
   function handleSort(field) {
@@ -61,6 +68,7 @@ function EntityPage({ api, id, columns }) {
   function handleAdded(newItem) {
     setItems((prevItems) => [...prevItems, newItem]);
     setShowForm(null);
+    toast.success(type + " added");
   }
 
   return (
@@ -73,16 +81,10 @@ function EntityPage({ api, id, columns }) {
           <i className="bi bi-search me-2"></i>
           Search
         </button>
-        <button
-          className="btn btn-primary rounded-pill"
-          onClick={() => setShowForm("filter")}
-        >
-          <i className="bi bi-funnel me-2"></i>
-          Filter
-        </button>
 
         <button
-          className="btn btn-success ms-auto me-3 rounded-1"
+          className="btn btn-success me-auto me-3"
+          style={{ backgroundColor: "#18b30d", border: "none" }}
           onClick={() => setShowForm("add")}
         >
           <i className="bi bi-plus-circle me-2"></i>
@@ -108,18 +110,22 @@ function EntityPage({ api, id, columns }) {
             id={id}
             formFields={formFields}
             columns={columns}
+            type={type}
           />
         </Modal>
       )}
-      <List
-        items={items}
-        columns={columns}
-        formFields={formFields}
-        id={id}
-        onDelete={handleDelete}
-        onUpdate={handleUpdate}
-        onSort={handleSort}
-      />
+
+      {!isLoading && (
+        <List
+          items={items}
+          columns={columns}
+          formFields={formFields}
+          id={id}
+          onDelete={handleDelete}
+          onUpdate={handleUpdate}
+          onSort={handleSort}
+        />
+      )}
     </div>
   );
 }

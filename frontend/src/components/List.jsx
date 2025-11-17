@@ -12,6 +12,7 @@ function List({ items, columns, id, formFields, onDelete, onUpdate, onSort }) {
             {columns.map((column, index) => (
               <th
                 key={index}
+                className={formFields[index]}
                 onClick={() => {
                   const direction = onSort(formFields[index]);
                   setShowSort({ field: formFields[index], direction });
@@ -26,7 +27,7 @@ function List({ items, columns, id, formFields, onDelete, onUpdate, onSort }) {
                   ))}
               </th>
             ))}
-            <th>Actions</th>
+            <th className="actions">Actions</th>
           </tr>
         </thead>
         <tbody>
