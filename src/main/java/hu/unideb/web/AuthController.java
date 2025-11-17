@@ -57,6 +57,6 @@ public class AuthController {
                 Role.READER
         );
         userRepository.save(newUser);
-        return "User registration is successful";
+        return "Success: User registration is successful";
     }
 }
