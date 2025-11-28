@@ -1,0 +1,32 @@
+package hu.unideb.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.OffsetDateTime;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@Builder
+@Entity
+@Table(name = "LOANS")
+public class Loan {
+    @EqualsAndHashCode.Include
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private OffsetDateTime loanDate;
+    private OffsetDateTime dueDate;
+
+    @ManyToOne
+    @JoinColumn(name = "book_isbn", nullable = false)
+    private Book book;
+
+    @ManyToOne
+    @JoinColumn(name = "reader_card_number", nullable = false)
+    private Reader reader;
+
+
+}
