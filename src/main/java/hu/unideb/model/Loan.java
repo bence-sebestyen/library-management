@@ -1,5 +1,6 @@
 package hu.unideb.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -17,7 +18,11 @@ public class Loan {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
     private OffsetDateTime loanDate;
+
+    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
     private OffsetDateTime dueDate;
 
     @ManyToOne
