@@ -20,6 +20,9 @@ function NavBar() {
         <NavLink className="nav-link text-light" to="/readers">
           Readers
         </NavLink>
+        <NavLink className="nav-link text-light" to="/loans">
+          Loans
+        </NavLink>
       </div>
       <div className="ms-auto me-2">
         <NavLink to="/login">

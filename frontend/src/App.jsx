@@ -9,6 +9,7 @@ import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import bookApi from "./api/bookApi";
 import readerApi from "./api/readerApi";
+import loanApi from "./api/loanApi";
 import "./App.css";
 import { Toaster } from "react-hot-toast";
 
@@ -71,6 +72,20 @@ function AppContent() {
                   "Updated",
                 ]}
                 id={"libraryCardNumber"}
+              />{" "}
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/loans"
+          element={
+            <ProtectedRoute>
+              {" "}
+              <EntityPage
+                type={"Loan"}
+                api={loanApi}
+                columns={["ID", "Reader", "Book", "Borrowed", "Due"]}
+                id={"id"}
               />{" "}
             </ProtectedRoute>
           }

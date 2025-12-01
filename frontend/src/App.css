@@ -114,3 +114,7 @@ td.updated {
 .table {
   table-layout: fixed;
 }
+
+input[readonly] {
+  background-color: ghostwhite;
+}

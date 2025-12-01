@@ -7,6 +7,7 @@ import hu.unideb.repository.BookRepository;
 import hu.unideb.repository.LoanRepository;
 import hu.unideb.repository.ReaderRepository;
 import lombok.AllArgsConstructor;
+import lombok.NonNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +16,12 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/loans")
 @AllArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class LoanController {
 
     private final LoanRepository loanRepository;
@@ -57,6 +60,19 @@ public class LoanController {
     @GetMapping
     public ResponseEntity<List<Loan>> getAllLoans() {
         return ResponseEntity.ok(loanRepository.findAll());
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<Optional<Loan>> getOneLoan(@PathVariable Long id) {
+        return ResponseEntity.ok(loanRepository.findById(id));
+    }
+
+    @PutMapping
+    public Loan updateLoan(@NonNull @RequestBody Loan loan) {
+        Optional<Loan> prevLoan = loanRepository.findById(loan.getId());
+        loan.setLoanDate(prevLoan.get().getLoanDate());
+        loan.setDueDate(OffsetDateTime.now());
+        return loanRepository.save(loan);
     }
 
     @DeleteMapping("/{loanId}")

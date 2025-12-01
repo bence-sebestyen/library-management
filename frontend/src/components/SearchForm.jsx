@@ -42,7 +42,10 @@ function SearchForm({ type, api, id, formFields, columns }) {
         <div className="container d-flex justify-content-center align-items-center flex-column gap-3">
           {formFields.map((field, index) => (
             <label key={field}>
-              {columns[index]}: {itemFound[field]}
+              {columns[index]}:{" "}
+              {itemFound[field] && typeof itemFound[field] === "object"
+                ? itemFound[field].isbn || itemFound[field].libraryCardNumber
+                : itemFound[field]}
             </label>
           ))}
         </div>

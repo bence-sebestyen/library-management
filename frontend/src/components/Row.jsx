@@ -27,10 +27,11 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
       >
         {formFields.map((field) => (
           <td key={field} className={field}>
-            {item[field]}
+            {item[field] && typeof item[field] === "object"
+              ? item[field].isbn || item[field].libraryCardNumber
+              : item[field]}
           </td>
         ))}
-
         <td>
           {mouseEnter && (
             <div className="d-flex justify-content-center align-items-center gap-3">
@@ -39,7 +40,15 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
                 style={{ fontSize: "1rem" }}
                 onClick={() => {
                   setButtonPressed("update");
-                  setForm(item);
+                  const updatedForm = { ...item };
+                  if (item.book && typeof item.book === "object") {
+                    updatedForm.book = item.book.isbn;
+                  }
+
+                  if (item.reader && typeof item.reader === "object") {
+                    updatedForm.reader = item.reader.libraryCardNumber;
+                  }
+                  setForm(updatedForm);
                 }}
               >
                 <i className="bi bi-pencil-square"></i>
@@ -80,7 +89,21 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
             onSubmit={(e) => {
               e.preventDefault();
               const { created, updated, ...cleanForm } = form;
-              onUpdate(cleanForm);
+              let finalData = cleanForm;
+
+              if (
+                cleanForm.book &&
+                cleanForm.reader &&
+                typeof cleanForm.book === "string"
+              ) {
+                finalData = {
+                  ...cleanForm,
+                  book: { isbn: cleanForm.book },
+                  reader: { libraryCardNumber: cleanForm.reader },
+                };
+              }
+
+              onUpdate(finalData);
               setButtonPressed(null);
             }}
           >
@@ -91,11 +114,21 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
                   <input
                     className="form-control"
                     name={field}
-                    placeholder={columns[index]}
+                    placeholder={
+                      field === "book" || field === "reader"
+                        ? "Book ISBN"
+                        : columns[index]
+                    }
                     value={form[field]}
                     onChange={handleChange}
                     required
-                    readOnly={["created", "updated"].includes(field)}
+                    readOnly={[
+                      "created",
+                      "updated",
+                      "id",
+                      "loanDate",
+                      "dueDate",
+                    ].includes(field)}
                   />
                 </label>
               ))}

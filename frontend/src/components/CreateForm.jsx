@@ -19,7 +19,16 @@ function CreateForm({ onItemAdded, api, formFields, columns }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const newItem = await api.create(form);
+      let dataToSend = form;
+
+      if (form.hasOwnProperty("book") && form.hasOwnProperty("reader")) {
+        dataToSend = {
+          isbn: form.book,
+          libraryCardNumber: form.reader,
+        };
+      }
+
+      const newItem = await api.create(dataToSend);
       onItemAdded(newItem);
       setForm(() => {
         const initial = {};
@@ -40,7 +49,12 @@ function CreateForm({ onItemAdded, api, formFields, columns }) {
         className="form-control border-0 gap-3 mt-4 d-flex flex-column"
       >
         {formFields
-          .filter((field) => !["created", "updated"].includes(field))
+          .filter(
+            (field) =>
+              !["created", "updated", "loanDate", "dueDate", "id"].includes(
+                field
+              )
+          )
           .map((field, index) => (
             <input
               key={field}
@@ -48,7 +62,13 @@ function CreateForm({ onItemAdded, api, formFields, columns }) {
               name={field}
               value={form[field]}
               onChange={handleChange}
-              placeholder={columns[index]}
+              placeholder={
+                field === "book"
+                  ? "Book ISBN"
+                  : field === "reader"
+                  ? "Library Card Number"
+                  : columns[index]
+              }
               required
             />
           ))}

@@ -19,19 +19,19 @@ public class Loan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
-    private OffsetDateTime loanDate;
-
-    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
-    private OffsetDateTime dueDate;
+    @ManyToOne
+    @JoinColumn(name = "reader_card_number", nullable = false)
+    private Reader reader;
 
     @ManyToOne
     @JoinColumn(name = "book_isbn", nullable = false)
     private Book book;
 
-    @ManyToOne
-    @JoinColumn(name = "reader_card_number", nullable = false)
-    private Reader reader;
+    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
+    private OffsetDateTime loanDate;
+
+    @JsonFormat(pattern = "yyyy.MM.dd. HH:mm:ss", timezone = "Europe/Budapest")
+    private OffsetDateTime dueDate;
 
 
 }
