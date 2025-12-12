@@ -88,7 +88,8 @@ function Row({ item, formFields, id, columns, onDelete, onUpdate }) {
             className="form-control border-0"
             onSubmit={(e) => {
               e.preventDefault();
-              const { created, updated, ...cleanForm } = form;
+              const { created, updated, loanDate, dueDate, ...cleanForm } =
+                form;
               let finalData = cleanForm;
 
               if (
