@@ -68,11 +68,35 @@ public class LoanController {
     }
 
     @PutMapping
-    public Loan updateLoan(@NonNull @RequestBody Loan loan) {
-        Optional<Loan> prevLoan = loanRepository.findById(loan.getId());
-        loan.setLoanDate(prevLoan.get().getLoanDate());
-        loan.setDueDate(OffsetDateTime.now());
-        return loanRepository.save(loan);
+    @Transactional
+    public Loan updateLoan(
+            @NonNull @RequestBody Loan loan
+    ) {
+        Loan existing = loanRepository.findById(loan.getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Loan not found with ID: " + loan.getId()));
+
+        if (loan.getDueDate() != null) {
+            existing.setDueDate(loan.getDueDate());
+        }
+
+        String newIsbn = loan.getBook().getIsbn();
+
+        Book newBook = this.bookRepository.findByIsbn(newIsbn)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Referenced Book not found with ISBN: " + newIsbn));
+
+        existing.setBook(newBook);
+
+        String newCardNumber = loan.getReader().getLibraryCardNumber();
+
+        Reader newReader = this.readerRepository.findByLibraryCardNumber(newCardNumber)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Referenced Reader not found with card number: " + newCardNumber));
+
+        existing.setReader(newReader);
+
+        return loanRepository.save(existing);
     }
 
     @DeleteMapping("/{loanId}")
