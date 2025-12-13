@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 function NavBar() {
   return (
-    <nav className="navbar navbar-expand-lg bg-dark px-4 nav-underline me-2">
+    <nav className="navbar navbar-expand-lg bg-dark px-4 nav-underline">
       <NavLink className="navbar-brand text-light" to="/">
         <img
           src="/library-title-logo.svg"
