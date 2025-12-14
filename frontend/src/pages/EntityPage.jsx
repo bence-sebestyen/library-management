@@ -41,11 +41,16 @@ function EntityPage({ type, api, id, columns }) {
   }
 
   async function handleUpdate(item) {
-    const updated = await api.update(item);
-    setItems((items) =>
-      items.map((i) => (i[id] === updated[id] ? updated : i))
-    );
-    toast.success(type + " updated successfully!");
+    try {
+      const updated = await api.update(item);
+      setItems((items) =>
+        items.map((i) => (i[id] === updated[id] ? updated : i))
+      );
+      toast.success(type + " updated successfully!");
+    } catch (error) {
+      console.error("Update failed:", error);
+      toast.error(type + " update failed.");
+    }
   }
 
   function handleSort(field) {
